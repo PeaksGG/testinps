@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>PeaksStudio</title>
+        <style>
+          @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 0.5rem 2rem;
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    box-shadow: 0px 1px 3px rgb(117, 117, 117);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+.logo {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            background: linear-gradient(to right,#365eff,#ff7575 );
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+}
+.brand-tagline {
+  font-size: 0.85rem;
+  color: grey;
+  margin-left: 6px;
+  font-weight: normal;
+}
+.btn {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.7rem 1.5rem;
+    background: #ff7575;
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    border-radius: 25px;
+    transition: background 0.8s;
+}
+.btn:hover {
+    background: #365eff;
+}
+.nav-links{
+    display: flex;
+    gap: 3rem;
+}
+.nav-links a {
+          color:#365eff ;
+            text-decoration: none;
+            font-weight: bolder;
+            transition: color 0.2s;
+}
+.nav-links a:hover {
+    color: red;
+}
+.hero {
+    font-size: 20px;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-image: url(https://www.uds.in/webroot/images/static/wavePattern.gif);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 0 1rem;
+}
+.hero h2 span {
+    background: linear-gradient(to right,#365eff,#ff7575 );
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+ 
+}
+.hero img {
+            width: 200px;
+            height: 200px;
+            border-radius: 150px;
+            object-fit: default;
+            margin-bottom: 1rem;;
+}
+.about-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 50px 20px; 
+}
+
+.about-text {
+  flex: 1;
+  max-width: 500px;
+  text-align: center;
+  margin: 100px;
+}
+
+.about-text h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #365eff;
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.about-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.about-image img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+.hamburger {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #365eff;
+}
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background: white;
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        width: 150px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        padding: 10px;
+        border-radius: 5px;
+        gap: 1rem;
+    }
+    .nav-links.show {
+        display: flex;
+    }
+}
+.services {
+    padding: 50px 20px;
+    background: #f8f9fa;
+    text-align: center;
+    background-image: url(https://i.pinimg.com/originals/37/b8/11/37b8112791f2529ffe4882412b541c94.gif);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 0 1rem;
+}
+
+.services h2 {
+     background:#365eff;
+     font-size: 40px;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+}
+
+.services-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.service-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 20px;
+    width: 250px;
+    transition: transform 0.3s;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: #365eff;
+}
+
+.service-card p {
+    font-size: 0.95rem;
+    color: #555;
+    height: 80px;
+}
+.more-info {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.4s ease;
+    opacity: 0;
+    font-size: 0.9rem;
+    color: #444;
+    margin-top: 10px;
+}
+.more-info.show {
+    max-height: 200px; 
+    opacity: 1;
+}
+.view-more {
+    margin-top: auto;
+    padding: 8px 15px;
+    background: #ff7575;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+.view-more:hover {
+    background: #365eff;
+}
+@media (max-width: 768px) {
+    .services-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+:root{
+  --primary:#365eff;
+  --accent:#ff7575;
+  --card:#ffffff;
+  --bg1: #f4f6ff;
+  --bg2:#fff4e6;
+}
+
+#contact.contact-section{
+  padding: 64px 20px;
+  background-image: url();
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.contact-wrap{
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.contact-info{
+  background: var(--card);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+
+.contact-info h2{
+  font-size: 2rem;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin-bottom: 8px;
+}
+
+.contact-info p{ color:#444; margin-bottom: 16px; }
+
+.contact-list{
+  list-style:none;
+  padding:0;
+  margin:0 0 16px 0;
+}
+.contact-list li{ margin: 8px 0; }
+.contact-list a{
+  color: var(--primary);
+  text-decoration: none;
+}
+.contact-list a:hover{ color: var(--accent); }
+
+.socials{
+  display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;
+}
+.socials a{
+  font-size:.95rem;
+  color:#555; text-decoration:none;
+  border:1px solid #eee; padding:6px 10px; border-radius:8px;
+}
+.socials a:hover{ color:var(--primary); border-color:#ddd; }
+
+.contact-form{
+  background: var(--card);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  display:flex; flex-direction:column; gap:14px;
+}
+
+.contact-form .row{
+  display:grid; grid-template-columns:1fr 1fr; gap:14px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  width:100%;
+  border:1.5px solid #e9e9e9;
+  border-radius:12px;
+  padding:12px 14px;
+  font:inherit;
+  color:#333;
+  background:#fff;
+  transition:border-color .2s, box-shadow .2s;
+}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder{ color:#999; }
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+  outline:none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(54,94,255,.12);
+}
+
+.btn-send{
+  align-self:flex-start;
+  border:none;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  color:#fff;
+  padding:12px 18px;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:600;
+  transition: transform .12s ease;
+}
+.btn-send:hover{ transform: translateY(-1px); }
+.btn-send:active{ transform: translateY(0); }
+
+.hint{ font-size:.85rem; color:#777; }
+
+@media (max-width: 900px){
+  .contact-wrap{ grid-template-columns:1fr; }
+  .contact-form .row{ grid-template-columns:1fr; }
+}
+:root {
+  --primary: #365eff;
+  --accent: #ff7575;
+  --card-bg: #fff;
+}
+
+.pricing-section {
+  padding: 64px 20px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.pricing-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.pricing-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+.price {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.price span {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+.pricing-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.pricing-card ul li {
+  margin: 8px 0;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.btn-price {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background:linear-gradient(to right,#365eff,#ff7575 ) ;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0s ease;
+}
+
+.btn-price:hover {
+  background: #ff7575;
+}
+footer {
+    background: #fff;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+        </style>    
+        </head>
+    <body>
+    <nav>
+    <div class="logo">
+        <img src="C:\Users\Jimmy Han\Desktop\Work\test web\logo trns.png" alt="Logo" style="height:50px;width:50px;margin-right:8px;">
+        <a href="index.html">PeaksStudio</a>
+        <span class="brand-tagline">myanmar</span>
+    </div>
+
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+        <script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+</script>
+    </nav>
+    <section id="hero" class="hero">
+        <div class="hero-content">
+          <img src="C:\Users\Jimmy Han\Desktop\Work\test web\logo trns.png" alt="Profile Image">
+            <h2>This is <span>PeaksStudio</span></h2>
+            <p>Aspiring Graphic Designer & Web Developer</p>
+            <br>
+            <a href="#services" class="btn">my services</a>
+        </div>
+    </section>
+   </div>
+    <section id="about" class="about-section">
+  <div class="about-text">
+    <h2>hi, i'm Jimmy</h2>
+    <p>
+      I studied Diploma in Computer Science with a passion for turning ideas into visually engaging and functional websites. My goal is to help individuals and businesses bring their visions to life through creative website development and design. Alongside web creation, I enjoy crafting graphic designs that adds personality and style to every project.
+<br><br>
+If you’re looking for a dedicated, detail-oriented designer who values both aesthetics and usability, I’m here to deliver results that exceed expectations. Let’s work together to make your online presence stand out.
+    </p>
+  </div>
+  <div class="about-image">
+    <img src="C:\Users\Jimmy Han\Desktop\Work\test web\profile.jpg" alt="About Me">
+    <p>
+      <br><br><br>JimmyHan
+      <br>Graphic Designer & Web Developer/Designer
+      <br>for work and business inquiries,
+      <br>WhatsApp: +60 17 785 1381
+    </p>
+  </div>
+</section>
+<br><br>
+<section class="services" id="services">
+  <br><br><br>
+    <h2>Services</h2>
+    <p class="section-subtitle">Creative solutions to bring your vision to life</p>
+    <br><br>
+    <div class="services-container">
+
+        <div class="service-card">
+            <h3>Graphic Design</h3>
+            <p>Creative designs for your brand.</p>
+            <div class="more-info">
+              <li>Logo Designs</li>
+              <li>Posters</li>
+              <li>Business Cards</li>
+              <li>Social Media Graphics</li>
+              <li>Brand Identity</li>
+              <li>Illustrations</li>
+            </div>
+            <button class="view-more">View More</button>
+        </div>
+
+        <div class="service-card">
+            <h3>Web Design</h3>
+            <p>Modern and responsive layouts.</p>
+            <div class="more-info">
+                <li>UI/UX Designs</li>
+                <li>Responsive Designs</li>
+                <li>Landing Pages</li>
+                <li>E-commerce Sites</li>
+                <li>Portfolios</li>
+            </div>
+            <button class="view-more">View More</button>
+        </div>
+
+        <div class="service-card">
+            <h3>Web Development</h3>
+            <p>Functional and efficient code.</p>
+            <div class="more-info">
+              <li>HTML/CSS/JavaScript</li>
+              <li>Responsive Websites</li> 
+              <li>Business Sites</li>
+              <li>Portfolios</li>
+            </div>
+            <button class="view-more">View More</button>
+        </div>
+
+        <div class="service-card">
+            <h3>Video Editing</h3>
+            <p>Professional editing for all needs.</p>
+            <div class="more-info">
+              <li>Promotional Videos</li>
+              <li>Social Media Clips</li>
+              <li>Event Highlights</li>
+              <li>Vlogs</li>
+              <li>Video Games</li>
+              <li>TikTok Videos</li>
+            </div>
+            <button class="view-more">View More</button>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    document.querySelectorAll(".view-more").forEach(button => {
+        button.addEventListener("click", () => {
+            const moreInfo = button.previousElementSibling;
+            moreInfo.classList.toggle("show");
+            button.textContent = moreInfo.classList.contains("show") ? "View Less" : "View More";
+        });
+    });
+</script>
+<br><br><br><br><br><br><br><br>
+<section id="pricing" class="pricing-section">
+  <h2 class="section-title">Pricing</h2>
+  <p class="section-subtitle">Flexible plans tailored to your needs</p>
+<br>
+
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <h3>Basic</h3>
+      <p class="price">>60,000ks <span>/project</span></p>
+      <ul>
+        <li>✔ 1 Design Concept</li>
+        <li>✔ 1 Revisions</li>
+        <li>✔ Delivered in 3 Days</li>
+        <li>✘ Source Files</li>
+      </ul>
+      <a href="#contact" class="btn-price">Get Started</a>
+    </div>
+
+    <div class="pricing-card highlight">
+      <h3>Standard</h3>
+      <p class="price">>80,000ks <span>/project</span></p>
+      <ul>
+        <li>✔ 2 Design Concepts</li>
+        <li>✔ 2 Revisions</li>
+        <li>✔ Delivered in 5 Days</li>
+        <li>✔ Source Files</li>
+      </ul>
+      <a href="#contact" class="btn-price">Get Started</a>
+    </div>
+
+    <div class="pricing-card">
+      <h3>Premium</h3>
+      <p class="price">>120,000ks <span>/project</span></p>
+      <ul>
+        <li>✔ 2 Design Concepts</li>
+        <li>✔ 3 Revisions</li>
+        <li>✔ Priority Delivery</li>
+        <li>✔ Source Files</li>
+      </ul>
+      <a href="#contact" class="btn-price">Get Started</a>
+    </div>
+  </div>
+</section>
+<br>
+<section id="contact" class="contact-section">
+  <div class="contact-wrap">
+
+    <div class="contact-info">
+      <h2>Contact</h2>
+      <p>Have a project in mind? Let’s build something beautiful together.</p>
+
+      <ul class="contact-list">
+        <li><strong>Email:</strong>
+          <a href="mailto:peaks.studio.co@gmail.com">peaks.studio.co@gmail.com</a>
+        </li>
+        <li><strong>WhatsApp:</strong>
+          <a href="https://wa.me/60177851381" target="_blank" rel="noopener">+60 17 785 1381</a>
+        </li>
+      </ul>
+
+      <div class="socials">
+      </div>
+    </div>
+
+    <section class="contact" id="contact">
+  <div class="container">
+
+    <form action="https://formspree.io/f/myzpvknl" method="POST" class="contact-form">
+      <div class="row">
+        <input type="text" name="Name" placeholder="Your name" required>
+        <input type="email" name="Email" placeholder="Your email" required>
+      </div>
+      <input type="text" name="Subject" placeholder="Subject">
+      <textarea name="Message" rows="6" placeholder="Tell me about your project…" required></textarea>
+
+      <button type="submit" class="btn-send">Send Message</button>
+    </form>
+  </div>
+</section>
+<footer>
+        <p>© 2025 PeaksStudio.co All rights reserved.</p>
+    </footer> 
+    </body>
+</html>
